@@ -1,0 +1,38 @@
+<div class="status-wrapper">
+  <button
+    class="status-chip"
+    [class]="statusCssClass[currentStatus()]"
+    (click)="toggleDropdown()"
+    [disabled]="disabled()"
+    [title]="disabled() ? '' : 'Click to change status'"
+  >
+    <span class="chip-dot"></span>
+    <span class="chip-label">{{ statusLabels[currentStatus()] }}</span>
+    @if (!disabled()) {
+      <svg class="chip-arrow" [class.open]="isOpen()" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    }
+  </button>
+
+  @if (isOpen()) {
+    <div class="status-dropdown animate-fade-in">
+      @for (s of statuses; track s) {
+        <button
+          class="dropdown-item"
+          [class]="statusCssClass[s]"
+          [class.active]="s === currentStatus()"
+          (click)="selectStatus(s)"
+        >
+          <span class="item-dot"></span>
+          <span>{{ statusLabels[s] }}</span>
+          @if (s === currentStatus()) {
+            <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          }
+        </button>
+      }
+    </div>
+  }
+</div>
